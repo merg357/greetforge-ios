@@ -125,7 +125,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px;}
     <button class="btn" id="btnQuarter">Quarter-Fold PDF</button>
     <button class="btn" id="btnDup">Duplicate</button>
     <button class="btn danger" id="btnDel">Delete</button>
+    <button class="btn" id="btnOrder">Order Printed Cards</button>
   </div>
+  <div class="note">Want it on real card stock? “Order Printed Cards” opens the 1st Responder Cards store in your browser, where printed cards are ordered. GreetForge itself sells nothing and takes no payment — design here for free, order prints through the store.</div>
   <div class="note">Front and inside export at 1575×2250. The half-fold PDF prints on letter paper (landscape, two pages for both sides of the sheet) and folds once into a 5.5×8.5 card. The quarter-fold PDF prints on one letter page (portrait): fold it in half with the printed side facing out, then fold it in half again the same way.</div>
 </section>
 
@@ -606,6 +608,11 @@ document.getElementById("btnQuarter").addEventListener("click", () => {
   toast("Rendering quarter-fold PDF…");
 });
 document.getElementById("btnEdit").addEventListener("click", () => { const c = curCard(); if (c) openEditor(c, "card"); });
+document.getElementById("btnOrder").addEventListener("click", () => {
+  const url = "https://1strespondercards.com/";
+  if (window.AndroidBridge && AndroidBridge.openUrl) AndroidBridge.openUrl(url);
+  else window.open(url, "_blank");
+});
 document.getElementById("btnDup").addEventListener("click", () => {
   const all = loadCards(); const c = curCard(); if (!c) return;
   const copy = JSON.parse(JSON.stringify(c)); copy.id = uid(); copy.name = (copy.name || "Card") + " Copy";
